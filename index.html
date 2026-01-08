@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Irrigation System Prototype</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 30px;
+    }
+    h1 {
+      text-align: center;
+      color: #38bdf8;
+    }
+    .card {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 400px;
+      margin: 30px auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.4);
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+    }
+    input[type="range"] {
+      width: 100%;
+    }
+    .status {
+      margin-top: 20px;
+      font-size: 18px;
+      text-align: center;
+      padding: 10px;
+      border-radius: 8px;
+    }
+    .on {
+      background: #16a34a;
+    }
+    .off {
+      background: #dc2626;
+    }
+    button {
+      width: 100%;
+      margin-top: 15px;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      background: #38bdf8;
+      color: black;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Smart Irrigation System</h1>
+
+<div class="card">
+  <label>Soil Moisture Level (%)</label>
+  <input type="range" min="0" max="100" value="50" id="moisture">
+
+  <p style="text-align:center;">Moisture: <span id="value">50</span>%</p>
+
+  <div id="pumpStatus" class="status off">Pump OFF</div>
+
+  <button onclick="togglePump()">Manual Toggle Pump</button>
+</div>
+
+<script>
+  let pumpOn = false;
+  const moisture = document.getElementById("moisture");
+  const value = document.getElementById("value");
+  const pumpStatus = document.getElementById("pumpStatus");
+
+  moisture.oninput = function () {
+    value.innerText = this.value;
+    autoControl(this.value);
+  };
+
+  function autoControl(level) {
+    if (level < 40) {
+      pumpOn = true;
+    } else {
+      pumpOn = false;
+    }
+    updateUI();
+  }
+
+  function togglePump() {
+    pumpOn = !pumpOn;
+    updateUI();
+  }
+
+  function updateUI() {
+    if (pumpOn) {
+      pumpStatus.innerText = "Pump ON";
+      pumpStatus.className = "status on";
+    } else {
+      pumpStatus.innerText = "Pump OFF";
+      pumpStatus.className = "status off";
+    }
+  }
+</script>
+
+</body>
+</html>
